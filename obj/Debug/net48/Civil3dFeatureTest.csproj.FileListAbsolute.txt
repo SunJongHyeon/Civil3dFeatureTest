@@ -1,0 +1,8 @@
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.csproj.AssemblyReference.cache
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.g.resources
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.Ribbon.Icons.resources
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.csproj.GenerateResource.cache
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.GeneratedMSBuildEditorConfig.editorconfig
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.AssemblyInfoInputs.cache
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.AssemblyInfo.cs
+D:\Civil3dFeatureTest\Civil3dFeatureTest\obj\Debug\net48\Civil3dFeatureTest.csproj.CoreCompileInputs.cache

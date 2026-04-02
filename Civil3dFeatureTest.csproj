@@ -1,0 +1,187 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Ribbon\TEST.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="accoremgd">
+      <HintPath>AutoCAD\AutoCAD.v2025\accoremgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Acdbmgd">
+      <HintPath>AutoCAD\AutoCAD.v2025\acdbmgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="acdbmgdbrep">
+      <HintPath>AutoCAD\AutoCAD.v2025\acdbmgdbrep.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Acmgd">
+      <HintPath>AutoCAD\AutoCAD.v2025\acmgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AcWindows">
+      <HintPath>AutoCAD\AutoCAD.v2025\AcWindows.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AdWindows">
+      <HintPath>AutoCAD\AutoCAD.v2025\AdWindows.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AecBaseMgd">
+      <HintPath>Civil3d\Civil3d.v2025\AecBaseMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AeccDbMgd">
+      <HintPath>Civil3d\Civil3d.v2025\AeccDbMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AeccPressurePipesMgd">
+      <HintPath>Civil3d\Civil3d.v2025\AeccPressurePipesMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AecPropDataMgd">
+      <HintPath>AutoCAD\AutoCAD.v2025\AecPropDataMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AecPropertyManagement">
+      <HintPath>AutoCAD\AutoCAD.v2025\AecPropertyManagement.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Autodesk.AutoCAD.Interop">
+      <HintPath>AutoCAD\AutoCAD.v2025\Autodesk.AutoCAD.Interop.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="OSGeo.MapGuide.Foundation">
+      <HintPath>AutoCAD\AutoCAD.v2025\OSGeo.MapGuide.Foundation.dll</HintPath>
+    </Reference>
+    <Reference Include="OSGeo.MapGuide.Geometry">
+      <HintPath>AutoCAD\AutoCAD.v2025\OSGeo.MapGuide.Geometry.dll</HintPath>
+    </Reference>
+    <Reference Include="OSGeo.MapGuide.PlatformBase">
+      <HintPath>AutoCAD\AutoCAD.v2025\OSGeo.MapGuide.PlatformBase.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="ExcelNumberFormat" Version="1.1.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Ribbon\TEST.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Ribbon\ICons.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Icons.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Ribbon\Icons.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ICons.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="LISP\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="LISP\3d2d.lsp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LISP\EXPROCKBOLT.lsp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LISP\MDXY.LSP">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LISP\PILECSV.lsp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LISP\PILEZ.LSP">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LISP\PZNUMX.LSP">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="LISP\WALER_CSV.lsp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="PackageContents.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+<Target Name="CreateBundle" AfterTargets="Build">
+  <PropertyGroup>
+    <BundleName>Civil3dFeatureTest.bundle</BundleName>
+    <BundlePath>$(OutDir)$(BundleName)</BundlePath>
+    <ContentsPath>$(BundlePath)\Contents</ContentsPath>
+    <WindowsPath>$(ContentsPath)\Windows</WindowsPath>
+
+    <ApplicationPluginsPath>$(AppData)\Autodesk\ApplicationPlugins</ApplicationPluginsPath>
+    <InstallToProgramData Condition="'$(InstallToProgramData)' == ''">true</InstallToProgramData>
+    <ProgramDataPluginsPath Condition="'$(ProgramDataPluginsPath)' == ''">$(ProgramData)\Autodesk\ApplicationPlugins</ProgramDataPluginsPath>
+  </PropertyGroup>
+
+  <Message Text="Creating bundle structure at $(BundlePath)..." Importance="high" />
+  <RemoveDir Directories="$(BundlePath)" Condition="Exists('$(BundlePath)')" />
+  <MakeDir Directories="$(WindowsPath)" />
+  <MakeDir Directories="$(WindowsPath)\Lisp" />
+
+  <Message Text="Copying PackageContents.xml to $(BundlePath)..." Importance="high" />
+  <Copy SourceFiles="PackageContents.xml" DestinationFolder="$(BundlePath)" SkipUnchangedFiles="true" />
+
+  <Message Text="Copying main DLL and PDB to $(WindowsPath)..." Importance="high" />
+  <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(WindowsPath)" SkipUnchangedFiles="true" />
+  <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(WindowsPath)" SkipUnchangedFiles="true" />
+
+  <Message Text="Copying other dependency DLLs to $(WindowsPath)..." Importance="high" />
+  <ItemGroup>
+    <DependencyDlls Include="$(TargetDir)*.dll" Exclude="$(TargetPath);&#xA;                             $(TargetDir)$(TargetName).pdb;&#xA;                             $(TargetDir)accoremgd.dll;&#xA;                             $(TargetDir)acdbmgd.dll;&#xA;                             $(TargetDir)acdbmgdbrep.dll;&#xA;                             $(TargetDir)acmgd.dll;&#xA;                             $(TargetDir)AcWindows.dll;&#xA;                             $(TargetDir)AdWindows.dll;&#xA;                             $(TargetDir)AecBaseMgd.dll;&#xA;                             $(TargetDir)AeccDbMgd.dll;&#xA;                             $(TargetDir)AeccPressurePipesMgd.dll;&#xA;                             $(TargetDir)AecPropDataMgd.dll;&#xA;                             $(TargetDir)AecPropertyManagement.dll;&#xA;                             $(TargetDir)Autodesk.AutoCAD.Interop.dll;&#xA;                             $(TargetDir)OSGeo.MapGuide.Foundation.dll;&#xA;                             $(TargetDir)OSGeo.MapGuide.Geometry.dll;&#xA;                             $(TargetDir)OSGeo.MapGuide.PlatformBase.dll" />
+  </ItemGroup>
+  <Copy SourceFiles="@(DependencyDlls)" DestinationFolder="$(WindowsPath)" SkipUnchangedFiles="true" />
+
+  <Message Text="Copying LISP files to $(WindowsPath)\Lisp..." Importance="high" />
+  <ItemGroup>
+    <!-- NOTE: If your build output folder is named 'LISP' (all caps), change Lisp -> LISP -->
+    <LispFiles Include="$(TargetDir)LISP\*.lsp" />
+  </ItemGroup>
+  <Copy SourceFiles="@(LispFiles)" DestinationFolder="$(WindowsPath)\Lisp" SkipUnchangedFiles="true" />
+
+  <Message Text="Copying bundle to AutoCAD ApplicationPlugins folder: $(ApplicationPluginsPath)..." Importance="high" />
+  <RemoveDir Directories="$(ApplicationPluginsPath)\$(BundleName)" Condition="Exists('$(ApplicationPluginsPath)\$(BundleName)')" />
+  <ItemGroup>
+    <BundleFiles Include="$(BundlePath)\**\*.*" />
+  </ItemGroup>
+  <Copy SourceFiles="@(BundleFiles)" DestinationFolder="$(ApplicationPluginsPath)\$(BundleName)\%(RecursiveDir)" />
+
+  <!-- ProgramData deployment (opt-in) -->
+  <Message Importance="high" Text="Copying bundle to ProgramData ApplicationPlugins folder (Requires Elevation)..." Condition="'$(InstallToProgramData)' == 'true'" />
+  <MakeDir Directories="$(ProgramDataPluginsPath)\$(BundleName)" Condition="'$(InstallToProgramData)' == 'true'" />
+  <Copy SourceFiles="@(BundleFiles)" DestinationFolder="$(ProgramDataPluginsPath)\$(BundleName)\%(RecursiveDir)" Condition="'$(InstallToProgramData)' == 'true'" />
+  <Message Importance="high" Text="Skipped ProgramData deployment (InstallToProgramData=$(InstallToProgramData))" Condition="'$(InstallToProgramData)' != 'true'" />
+</Target>
+
+</Project>
