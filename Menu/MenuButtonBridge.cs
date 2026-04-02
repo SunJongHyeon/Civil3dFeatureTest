@@ -15,7 +15,6 @@ namespace Civil3dFeatureTest.Menu
         protected override void SetItems()
         {
 			AddCommandMenuItem(Items, "모델분할저장", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "SolidSplitExtractCommand");
-			AddCommandMenuItem(Items, "블록별 지표면 표고 추출", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "ExportSurfaceElevationByBlockCommand");
 		}
     }
 }

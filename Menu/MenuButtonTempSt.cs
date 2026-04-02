@@ -18,9 +18,11 @@ namespace Civil3dFeatureTest.Menu
             AddCommandMenuItem(Items, "말뚝 : 기준선 기반 말뚝 EL(형식1)", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "PILEZCommand");
             AddCommandMenuItem(Items, "말뚝 : 기준선 기반 말뚝 EL(형식2)", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "PILECSVCommand");
             AddCommandMenuItem(Items, "말뚝 : 암선 기반 EL", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "PZNUMXCommand");
+            AddCommandMenuItem(Items, "말뚝 : 지표면 표고 추출", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "ExportSurfaceElevationByBlockCommand");
             AddCommandMenuItem(Items, "띠장 : 기준선 기반 EL 및 길이", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "WALEZCommand");
             AddCommandMenuItem(Items, "락볼트 : 기준선 기반 EL", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "EXPROCKBOLTCommand");
             AddCommandMenuItem(Items, "솔리드스플릿", Icons.TEST.ToBitmap(), Icons.TEST.ToBitmap(), "SolidSplitExtractCommand");
+            
         }
     }
 }
